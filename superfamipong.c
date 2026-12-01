@@ -8511,7 +8511,10 @@ void update_effects(void)
         cg_want[CGI_P1] = RGB8(90, 130, 255);
     if (slow_timer[1])
         cg_want[CGI_P2] = RGB8(90, 130, 255);
-    cg_want[CGI_BACK] = back_col;
+    if (state != ST_TITLE)
+        cg_want[CGI_BACK] = back_col;
+    else if (tfl_k == 0)
+        cg_want[CGI_BACK] = back_col;
     if (storm_flash)   // blyskawica rozswietla niebo
         cg_want[CGI_BACK] = storm_flash;
     cg_want[CGI_P1E] = col_p1_edge;
